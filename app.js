@@ -3,13 +3,13 @@
  * Update CONFIG below with your live X handle, target tweet, and Discord link.
  */
 const CONFIG = {
-  xHandle: "WARLORD_HQ",
-  xProfileUrl: "https://x.com/WARLORD_HQ",
+  xHandle: "warlordcorp",
+  xProfileUrl: "https://x.com/warlordcorp",
   discordUrl: "https://discord.com",
   targetTweetId: "1890000000000000000",
-  targetTweetUrl: "https://x.com/WARLORD_HQ/status/1890000000000000000",
+  targetTweetUrl: "https://x.com/warlordcorp/status/1890000000000000000",
   quotePrefillText:
-    "Registering for @WARLORD_HQ Early Access. #WARLORD",
+    "Registering for @warlordcorp Early Access. #WARLORD",
   // Paste your deployed Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec)
   googleSheetWebAppUrl:
     "https://script.google.com/macros/s/AKfycbzXSRfw7lCV4GYq5JBdb0qeAJuEUHdVvHjtxt6So3gGt_y-spX0Y91WHfHw4POnBjBeQQ/exec",
