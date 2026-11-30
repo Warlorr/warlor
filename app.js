@@ -6,8 +6,8 @@ const CONFIG = {
   xHandle: "warlordcorp",
   xProfileUrl: "https://x.com/warlordcorp",
   discordUrl: "https://discord.com",
-  targetTweetId: "1890000000000000000",
-  targetTweetUrl: "https://x.com/warlordcorp/status/1890000000000000000",
+  targetTweetId: "2127415080317059577",
+  targetTweetUrl: "https://x.com/warlordcorp/status/2127415080317059577",
   quotePrefillText:
     "Registering for @warlordcorp Early Access. #WARLORD",
   // Paste your deployed Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec)
