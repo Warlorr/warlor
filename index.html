@@ -11,7 +11,7 @@
     href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=JetBrains+Mono:wght@500;700&family=Russo+One&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
   <!-- Fullscreen Video Background -->
@@ -95,12 +95,13 @@
 
   <!-- Main Interactive Viewport -->
   <main class="cockpit-stage" id="top">
-    <!-- VIEW 1: Asymmetric Left Mecha Briefing + Open Right Video Stage -->
+    <!-- VIEW 1: Cinematic Fullscreen Video Hero -->
     <section class="hero-deck" id="hero-view" aria-labelledby="hero-title">
-      <div class="armor-panel">
-        <div class="panel-accent-bar">
-          <span class="hazard-chip">SERIES-01 // EARLY ACCESS</span>
-          <span class="power-chip">OPEN</span>
+      <!-- Centered floating brand identity -->
+      <div class="hero-center">
+        <div class="hero-eyebrow">
+          <span class="hero-pulse" aria-hidden="true"></span>
+          <span>SERIES-01 &nbsp;//&nbsp; EARLY ACCESS OPEN</span>
         </div>
 
         <h1 id="hero-title" class="mecha-headline">
@@ -110,59 +111,26 @@
         </h1>
 
         <p class="hero-copy">
-          Reserve priority access ahead of the Warlord launch. Complete the X
-          verification steps, submit your quote post link, and register your EVM
-          address.
+          Reserve priority access before the Warlord launch.<br />
+          Complete X verification, post a quote, register your EVM wallet.
         </p>
-
-        <div class="spec-grid">
-          <div class="spec-cell">
-            <span class="spec-k">01 // ACCESS</span>
-            <strong class="spec-v">ALLOWLIST PASS</strong>
-          </div>
-          <div class="spec-cell">
-            <span class="spec-k">02 // TASKS</span>
-            <strong class="spec-v">X + QUOTE POST</strong>
-          </div>
-          <div class="spec-cell">
-            <span class="spec-k">03 // NETWORK</span>
-            <strong class="spec-v">EVM ADDRESS</strong>
-          </div>
-        </div>
-
-        <div class="launch-row">
-          <button type="button" id="open-early-access-btn" class="btn-launch">
-            <span>EARLY ACCESS</span>
-            <span class="launch-arrow" aria-hidden="true">→</span>
-          </button>
-          <span class="launch-note">LIMITED ALLOCATION • EVM REQUIRED</span>
-        </div>
       </div>
 
-      <!-- Right-side Floating Mecha Radar Pod (leaves video centerpiece visible) -->
-      <aside class="radar-pod" aria-hidden="true">
-        <div class="pod-header">
-          <span>UNIT // SCANNER</span>
-          <span class="pod-tag">ACTIVE</span>
+      <!-- Bottom CTA dock -->
+      <div class="hero-cta-dock">
+        <div class="cta-specs">
+          <span class="cta-spec-item"><em>01</em> X TASKS</span>
+          <span class="cta-divider">//</span>
+          <span class="cta-spec-item"><em>02</em> QUOTE POST</span>
+          <span class="cta-divider">//</span>
+          <span class="cta-spec-item"><em>03</em> EVM WALLET</span>
         </div>
-        <div class="pod-dial">
-          <div class="dial-grid"></div>
-          <div class="dial-sweep"></div>
-          <svg class="dial-mecha" viewBox="0 0 64 64" width="52" height="52">
-            <path
-              d="M22 10l5 6h10l5-6 3 6-4 5 8 7-4 14-5-2-2 14h-6l-2-10-4 10h-6l-2-14-5 2-4-14 8-7-4-5z"
-              fill="#F9D61E"
-              stroke="#111111"
-              stroke-width="2"
-            />
-            <polygon points="27,24 37,24 32,31" fill="#EB4E27" />
-          </svg>
-        </div>
-        <div class="pod-meter">
-          <span>ALLOWLIST</span>
-          <strong>OPEN</strong>
-        </div>
-      </aside>
+        <button type="button" id="open-early-access-btn" class="btn-launch">
+          <span>JOIN THE WHITELIST</span>
+          <span class="launch-arrow" aria-hidden="true">→</span>
+        </button>
+        <span class="launch-note">LIMITED SLOTS &nbsp;•&nbsp; EVM REQUIRED</span>
+      </div>
     </section>
 
     <!-- VIEW 2: Two-Column Early Access Registration -->
@@ -431,6 +399,6 @@
     <span>EARLY ACCESS REGISTRY</span>
   </footer>
 
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>
