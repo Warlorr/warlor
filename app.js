@@ -7,7 +7,7 @@ const CONFIG = {
   xProfileUrl: "https://x.com/warlordcorp",
   discordUrl: "https://discord.com",
   targetTweetId: "2127415080317059577",
-  targetTweetUrl: "https://x.com/warlordcorp/status/2127415080317059577",
+  targetTweetUrl: "https://x.com/warlordcorp/status/2127415080317059577?s=20",
   quotePrefillText:
     "Registering for @warlordcorp Early Access. #WARLORD",
   // Paste your deployed Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec)
@@ -129,7 +129,7 @@ function getMissionIntentUrl(action) {
     case "like":
       return `https://x.com/intent/like?tweet_id=${encodeURIComponent(CONFIG.targetTweetId)}`;
     case "quote":
-      return `https://x.com/intent/tweet?text=${encodedText}&url=${encodedTweetUrl}`;
+      return CONFIG.targetTweetUrl;
     default:
       return CONFIG.xProfileUrl;
   }
