@@ -1054,24 +1054,55 @@ body {
 }
 
 /* ===== Responsive ===== */
+
+/* ── Tablet (≤900px) ── */
 @media (max-width: 900px) {
   .telemetry-strip,
   .radar-pod {
     display: none;
   }
 
+  /* Hero: stack panel over video, panel is glass */
+  .hero-deck {
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 16px;
+  }
+
+  .armor-panel {
+    max-width: 100%;
+    width: 100%;
+    background: rgba(6, 9, 17, 0.72);
+    backdrop-filter: blur(18px) saturate(1.4);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    border-color: rgba(59, 201, 245, 0.55);
+    box-shadow:
+      -5px 5px 0 var(--orange),
+      0 8px 48px rgba(0, 0, 0, 0.6);
+  }
+
+  /* Form bay: stack sidebar → form */
   .deployment-bay {
     grid-template-columns: 1fr;
     grid-template-rows: auto minmax(0, 1fr);
-    height: calc(100vh - 118px);
-    max-height: calc(100vh - 118px);
+    height: calc(100dvh - 112px);
+    max-height: calc(100dvh - 112px);
+    background: rgba(6, 9, 17, 0.70);
+    backdrop-filter: blur(20px) saturate(1.3);
+    -webkit-backdrop-filter: blur(20px) saturate(1.3);
+    border-color: rgba(59, 201, 245, 0.5);
+    box-shadow:
+      -4px 4px 0 var(--orange),
+      0 16px 56px rgba(0, 0, 0, 0.7);
   }
 
   .bay-sidebar {
     padding: 12px 16px;
     gap: 10px;
+    background: rgba(10, 16, 30, 0.75);
     border-right: none;
-    border-bottom: 2px solid rgba(59, 201, 245, 0.35);
+    border-bottom: 1.5px solid rgba(59, 201, 245, 0.3);
     overflow: visible;
   }
 
@@ -1079,6 +1110,7 @@ body {
     display: none;
   }
 
+  /* Confirmation pass */
   .pass-grid {
     grid-template-columns: 1fr;
     text-align: center;
@@ -1087,37 +1119,285 @@ body {
   .pass-actions {
     justify-content: center;
   }
+
+  .pilot-pass {
+    background: rgba(6, 9, 17, 0.75);
+    backdrop-filter: blur(18px) saturate(1.3);
+    -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  }
 }
 
+/* ── Mobile (≤640px) ── */
 @media (max-width: 640px) {
+  /* Header: compact, fully transparent glass */
   .command-rail {
-    padding: 12px 14px;
+    padding: 10px 14px;
+    gap: 10px;
+    background: linear-gradient(180deg, rgba(6, 9, 17, 0.88), rgba(6, 9, 17, 0.4));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom-color: rgba(59, 201, 245, 0.25);
   }
 
+  /* Hide brand text on very small screens, keep logo */
+  .brand-text small {
+    display: none;
+  }
+
+  .brand-text strong {
+    font-size: 1rem;
+  }
+
+  /* Full-bleed stage, video fully visible behind glass */
   .cockpit-stage {
-    padding: 72px 14px 40px;
+    padding: 68px 12px 48px;
+    align-items: flex-end;
+  }
+
+  /* Hero panel: slim glass card at bottom */
+  .hero-deck {
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
+    padding-bottom: 0;
   }
 
   .armor-panel {
-    padding: 20px 18px 22px;
+    max-width: 100%;
+    padding: 18px 16px 20px;
+    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+    background: rgba(6, 9, 17, 0.68);
+    backdrop-filter: blur(22px) saturate(1.5);
+    -webkit-backdrop-filter: blur(22px) saturate(1.5);
+    border-color: rgba(59, 201, 245, 0.5);
+    box-shadow:
+      -4px 4px 0 var(--orange),
+      0 6px 36px rgba(0, 0, 0, 0.55);
   }
 
-  .spec-grid,
+  /* Typography scale-down */
+  .line-top {
+    font-size: 0.75rem;
+  }
+
+  .line-main {
+    font-size: clamp(2.2rem, 10vw, 3rem);
+  }
+
+  .line-sub {
+    font-size: clamp(1rem, 4vw, 1.4rem);
+  }
+
+  .hero-copy {
+    font-size: 0.88rem;
+    margin-bottom: 14px;
+  }
+
+  /* Spec grid: single column */
+  .spec-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .spec-cell:last-child {
+    grid-column: 1 / -1;
+  }
+
+  /* Launch button full-width on mobile */
+  .launch-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .btn-launch {
+    justify-content: center;
+    padding: 14px 20px;
+    font-size: 0.95rem;
+  }
+
+  .launch-note {
+    text-align: center;
+  }
+
+  /* ── Form View (mobile) ── */
+  .deployment-bay {
+    height: calc(100dvh - 104px);
+    max-height: calc(100dvh - 104px);
+    border-left: none;
+    border-right: none;
+    background: rgba(6, 9, 17, 0.72);
+    backdrop-filter: blur(22px) saturate(1.4);
+    -webkit-backdrop-filter: blur(22px) saturate(1.4);
+    box-shadow: 0 -2px 0 var(--orange), 0 16px 48px rgba(0,0,0,0.65);
+    border-radius: 0;
+  }
+
+  /* Sidebar: minimal strip */
+  .bay-sidebar {
+    padding: 10px 14px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: rgba(8, 13, 24, 0.8);
+    border-bottom: 1.5px solid rgba(59, 201, 245, 0.28);
+  }
+
+  .sidebar-title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .sidebar-kicker {
+    margin-bottom: 0;
+    font-size: 0.58rem;
+  }
+
+  .sidebar-title {
+    font-size: 0.95rem;
+  }
+
+  .reactor-gauge {
+    flex: 1;
+    max-width: 160px;
+    padding: 8px 10px;
+  }
+
+  .gauge-top {
+    font-size: 0.6rem;
+    margin-bottom: 5px;
+  }
+
+  .gauge-cells span {
+    height: 9px;
+  }
+
+  /* Form fields */
+  .form-fields-scroll {
+    padding: 12px 14px 6px;
+  }
+
+  .form-submit-dock {
+    padding: 8px 14px 12px;
+  }
+
   .input-row-2 {
     grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .deck-module {
+    padding: 10px 11px;
+    margin-bottom: 8px;
   }
 
   .mission-card {
-    flex-direction: column;
-    align-items: stretch;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .mission-copy {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .mission-copy strong {
+    font-size: 0.78rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .mission-ctrl {
-    justify-content: space-between;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
   }
 
+  .btn-mission {
+    padding: 6px 10px;
+    font-size: 0.65rem;
+  }
+
+  .mission-badge {
+    min-width: 54px;
+    font-size: 0.6rem;
+    padding: 3px 5px;
+  }
+
+  /* Submit button */
+  .btn-ignition {
+    font-size: 0.88rem;
+    padding: 13px 14px;
+  }
+
+  /* Confirmation pass */
+  .pilot-pass {
+    padding: 16px 14px;
+    background: rgba(6, 9, 17, 0.72);
+    backdrop-filter: blur(22px) saturate(1.4);
+    -webkit-backdrop-filter: blur(22px) saturate(1.4);
+    border-left: none;
+    border-right: none;
+    box-shadow: 0 -2px 0 var(--orange), 0 16px 48px rgba(0,0,0,0.65);
+  }
+
+  .pass-radar {
+    width: 110px;
+    height: 110px;
+  }
+
+  .pass-headline {
+    font-size: 1.35rem;
+  }
+
+  .pass-row {
+    font-size: 0.68rem;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .pass-actions {
+    flex-direction: column;
+  }
+
+  .pass-actions .btn-mission,
+  .pass-actions .btn-abort {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+
+  /* Footer */
   .bottom-strip {
-    padding: 8px 14px;
-    font-size: 0.58rem;
+    padding: 7px 14px;
+    font-size: 0.55rem;
+  }
+}
+
+/* ── Very small (≤390px) ── */
+@media (max-width: 390px) {
+  .armor-panel {
+    padding: 14px 12px 16px;
+  }
+
+  .spec-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .spec-cell:last-child {
+    grid-column: auto;
+  }
+
+  .line-main {
+    font-size: 2rem;
   }
 }
